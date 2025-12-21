@@ -1,0 +1,22 @@
+AutoschematicConfig(
+    prefixes: {
+        "main": Prefix(
+            connectors: [
+                Connector(
+                    shortname: "aws/iam",
+                    spec: Cargo(
+                        name: "autoschematic-connector-aws-iam",
+                        version: "0.11.0"
+                    ),
+                    env: {
+                        // For security, connectors don't inherit env vars from the host automatically.
+                        // You can either set them directly, like so:
+                        // "AWS_ACCOUNT_ID": "1234567890",
+                        // ...or explicitly inherit them, like so:
+                        // "RUST_LOG": "env://RUST_LOG",
+                    }
+                ),
+            ]
+        )
+    },
+)
